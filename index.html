@@ -613,8 +613,19 @@
       }
 
       const [iconUrl, bannerUrl] = await Promise.all([
-        tryImages(buildCandidates(repo, ["icona", "icon", "favicon", "logo"], ["png", "ico", "jpg", "jpeg", "webp", "svg"], customIconUrl)),
-        tryImages(buildCandidates(repo, ["titolo", "banner"], ["png", "webp", "jpg", "jpeg"], customBannerUrl))
+        const [iconUrl, bannerUrl] = await Promise.all([
+        tryImages(buildCandidates(
+          repo,
+          ["icona", "Icona", "icon", "Icon", "myicon", "MyIcon", "favicon", "logo"],
+          ["png", "ico", "jpg", "jpeg", "webp", "svg"],
+          customIconUrl
+        )),
+        tryImages(buildCandidates(
+          repo,
+          ["titolo", "Titolo", "banner", "Banner"],
+          ["png", "webp", "jpg", "jpeg"],
+          customBannerUrl
+        ))
       ]);
 
       meta.iconUrl = iconUrl;
