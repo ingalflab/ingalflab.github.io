@@ -34,14 +34,32 @@
     .repo-card:hover {
       border-color: #58a6ff;
     }
-    .repo-card a {
+    .repo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .repo-title {
       color: #58a6ff;
       font-size: 1.2em;
       font-weight: bold;
       text-decoration: none;
     }
-    .repo-card a:hover {
+    .repo-title:hover {
       text-decoration: underline;
+    }
+    .repo-code-link {
+      color: #8b949e;
+      font-size: 0.85em;
+      text-decoration: none;
+      border: 1px solid #30363d;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .repo-code-link:hover {
+      color: #c9d1d9;
+      border-color: #8b949e;
     }
     .repo-desc {
       margin: 8px 0 0;
@@ -51,7 +69,7 @@
   </style>
 </head>
 <body>
-  <h1>I miei repository pubblici</h1>
+  <h1>I miei progetti web</h1>
   <ul id="repos" class="repo-list">Caricamento in corso...</ul>
 
   <script>
@@ -63,17 +81,23 @@
         repos
           .filter(repo => repo.name !== 'ingalflab.github.io')
           .forEach(repo => {
+            // Usa il link Website se impostato, altrimenti l'URL standard di GitHub Pages
+            const pageUrl = repo.homepage ? repo.homepage : `https://ingalflab.github.io/${repo.name}/`;
+            
             const li = document.createElement('li');
             li.className = 'repo-card';
             li.innerHTML = `
-              <a href="${repo.html_url}" target="_blank">${repo.name}</a>
+              <div class="repo-header">
+                <a class="repo-title" href="${pageUrl}" target="_blank">${repo.name}</a>
+                <a class="repo-code-link" href="${repo.html_url}" target="_blank">Codice GitHub</a>
+              </div>
               <p class="repo-desc">${repo.description || 'Nessuna descrizione disponibile.'}</p>
             `;
             list.appendChild(li);
           });
       })
       .catch(() => {
-        document.getElementById('repos').innerText = 'Errore nel caricamento dei repository.';
+        document.getElementById('repos').innerText = 'Errore nel caricamento dei progetti.';
       });
   </script>
 </body>
