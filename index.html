@@ -3,101 +3,878 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ingalflab - Progetti</title>
+  <title>AlfLab | Progetti &amp; Software</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23fff' stroke='%236e56ff' stroke-width='8'/%3E%3Cg fill='none' stroke='%23ff2e55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 48L20 60l8 12M92 48l8 12-8 12'/%3E%3Cpath d='M37 79L47 41l10 38M40.5 66h13M66 41v38h17'/%3E%3C/g%3E%3C/svg%3E">
   <style>
+    :root {
+      --bg: #0d1117;
+      --card: rgba(22, 27, 34, 0.86);
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-      background-color: #0d1117;
-      color: #c9d1d9;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px;
+    }
+    .container { max-width: 980px; width: 100%; margin: auto 0; }
+
+    .hero, .toolbar, .repo-card, .state-box {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      border-top: 3px solid var(--accent);
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
     }
     h1 {
-      color: #58a6ff;
-      border-bottom: 1px solid #30363d;
-      padding-bottom: 10px;
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      letter-spacing: -0.02em;
     }
-    .repo-list {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      gap: 15px;
+    .sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      max-width: 600px;
+      margin: 0 auto 20px;
     }
-    .repo-card {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 16px;
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .badge.v {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      font-weight: 600;
+    }
+
+    /* Barra Ricerca e Filtri */
+    .toolbar {
+      margin-top: 20px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar-top {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
       transition: border-color 0.2s;
     }
-    .repo-card:hover {
-      border-color: #58a6ff;
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--muted); }
+
+    .sort-select {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
     }
-    .repo-header {
+    .sort-select:focus { border-color: var(--accent); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--accent); color: var(--text); }
+    .filter-pill.active {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Griglia Progetti */
+    .repo-grid {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+    .repo-card {
+      --card-accent: var(--accent);
+      border-radius: 16px;
+      border-top: 2px solid color-mix(in srgb, var(--card-accent) 65%, transparent);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .repo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Banner opzionale da info.json */
+    .repo-banner {
+      margin: -20px -20px 14px -20px;
+      height: 110px;
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .repo-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Intestazione card con icona */
+    .repo-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .repo-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--card-accent) 12%, rgba(0, 0, 0, 0.45));
+      border: 1px solid color-mix(in srgb, var(--card-accent) 45%, var(--border));
+      color: var(--card-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      overflow: hidden;
+    }
+    .repo-icon.has-img {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px;
+    }
+    .repo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .repo-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .repo-title {
+      display: block;
+      color: var(--text);
+      font-size: 1.12rem;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.25;
+      word-break: break-word;
+      transition: color 0.2s;
+    }
+    .repo-title:hover { color: var(--card-accent); }
+
+    .repo-subline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .pill-mini {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--card-accent) 40%, transparent);
+      color: var(--card-accent);
+    }
+    .pill-mini.muted {
+      background: rgba(0, 0, 0, 0.35);
+      border-color: var(--border);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .repo-desc {
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    .repo-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .topic {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .repo-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .repo-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--card-accent), color-mix(in srgb, var(--card-accent) 70%, #000));
+      color: #08121e;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn.sec {
+      background: rgba(0, 0, 0, 0.38);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .btn.sec:hover { border-color: var(--card-accent); color: var(--card-accent); }
+
+    .state-box {
+      margin-top: 20px;
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer Brand AlfLab */
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
-    }
-    .repo-title {
-      color: #58a6ff;
-      font-size: 1.2em;
-      font-weight: bold;
+      color: var(--text);
       text-decoration: none;
+      transition: opacity 0.2s ease;
     }
-    .repo-title:hover {
-      text-decoration: underline;
-    }
-    .repo-code-link {
-      color: #8b949e;
-      font-size: 0.85em;
-      text-decoration: none;
-      border: 1px solid #30363d;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-    .repo-code-link:hover {
-      color: #c9d1d9;
-      border-color: #8b949e;
-    }
-    .repo-desc {
-      margin: 8px 0 0;
-      color: #8b949e;
-      font-size: 0.95em;
-    }
+    .brand:hover { opacity: 0.88; }
+    .brand:hover .brand-name { color: var(--accent); }
+    .brand-text { text-align: left; line-height: 1.25; }
+    .brand-name { display: block; font-size: 0.95rem; font-weight: 700; transition: color 0.2s; }
+    .brand-slogan { display: block; font-size: 0.75rem; color: var(--muted); }
+    .footer-right { display: flex; align-items: center; gap: 14px; }
+    .footer-right a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-right a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
-  <h1>I miei progetti web</h1>
-  <ul id="repos" class="repo-list">Caricamento in corso...</ul>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48" role="img" aria-label="AlfLab">
+          <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#6e56ff" stroke-width="8"/>
+          <g fill="none" stroke="#ff2e55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 28 48 L 20 60 L 28 72"/>
+            <path d="M 92 48 L 100 60 L 92 72"/>
+          </g>
+          <g fill="none" stroke="#ff2e55" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 37 79 L 47 41 L 57 79"/>
+            <path d="M 40.5 66 L 53.5 66"/>
+            <path d="M 66 41 L 66 79 L 83 79"/>
+          </g>
+        </svg>
+        <h1>AlfLab</h1>
+      </div>
+
+      <p class="sub">
+        Catalogo ufficiale dei progetti, delle applicazioni e degli esperimenti open source di <strong>ingalflab</strong>.
+      </p>
+
+      <div class="badges">
+        <span id="count-badge" class="badge v">⏳ Caricamento progetti...</span>
+        <span class="badge">🔓 Open Source</span>
+        <span class="badge">⚡ Sincronizzato con i singoli repo</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Ricerca e filtri">
+      <div class="toolbar-top">
+        <input
+          id="search"
+          class="search-input"
+          type="search"
+          placeholder="Cerca progetto per nome, descrizione, tag o piattaforma..."
+          autocomplete="off"
+        >
+        <select id="sort" class="sort-select" aria-label="Ordina progetti">
+          <option value="updated">Più recenti</option>
+          <option value="stars">Più popolari (★)</option>
+          <option value="name">Nome (A-Z)</option>
+        </select>
+      </div>
+      <div id="filters" class="filters"></div>
+    </section>
+
+    <main>
+      <div id="state" class="state-box">Connessione a GitHub in corso...</div>
+      <ul id="repos" class="repo-grid" style="display:none;"></ul>
+    </main>
+
+    <footer>
+      <a class="brand" href="https://github.com/ingalflab" target="_blank" rel="noopener" title="Visita AlfLab su GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" role="img" aria-label="AlfLab" style="flex-shrink:0;">
+          <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#6e56ff" stroke-width="8"/>
+          <g fill="none" stroke="#ff2e55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 28 48 L 20 60 L 28 72"/>
+            <path d="M 92 48 L 100 60 L 92 72"/>
+          </g>
+          <g fill="none" stroke="#ff2e55" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 37 79 L 47 41 L 57 79"/>
+            <path d="M 40.5 66 L 53.5 66"/>
+            <path d="M 66 41 L 66 79 L 83 79"/>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">AlfLab</span>
+          <span class="brand-slogan">L’idea che mancava.</span>
+        </div>
+      </a>
+
+      <div class="footer-right">
+        <a href="https://github.com/ingalflab" target="_blank" rel="noopener">Profilo GitHub</a>
+        <span>•</span>
+        <span>&copy; 2026 AlfLab</span>
+      </div>
+    </footer>
+  </div>
 
   <script>
-    fetch('https://api.github.com/users/ingalflab/repos?sort=updated')
-      .then(response => response.json())
+    const USERNAME = "ingalflab";
+    const HIDDEN_REPOS = new Set([`${USERNAME}.github.io`]);
+
+    let allRepos = [];
+    let activeLang = "Tutti";
+
+    // Stessa tecnica di Ars-Imperandi: prova una lista di URL finché uno carica
+    function tryImages(candidates) {
+      return new Promise(resolve => {
+        let i = 0;
+        function next() {
+          if (i >= candidates.length) return resolve(null);
+          const src = candidates[i++];
+          const img = new Image();
+          img.onload = () => resolve(src);
+          img.onerror = next;
+          img.src = src;
+        }
+        next();
+      });
+    }
+
+    // --- 1. SFONDO AUTOMATICO ---
+    tryImages(["sfondo.png", "sfondo.jpg", "sfondo.webp"]).then(bgSrc => {
+      if (bgSrc) {
+        document.body.style.background =
+          `linear-gradient(rgba(13, 17, 23, 0.45), rgba(13, 17, 23, 0.72)), url('${bgSrc}') center / cover fixed no-repeat`;
+      }
+    });
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString("it-IT", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function getPageUrl(repo) {
+      if (repo.homepage && repo.homepage.trim()) return repo.homepage.trim();
+      return `https://${USERNAME}.github.io/${repo.name}/`;
+    }
+
+    function getPagesBase(repo) {
+      return repo.has_pages ? `https://${USERNAME}.github.io/${repo.name}/` : null;
+    }
+
+    function getRawBase(repo) {
+      return `https://raw.githubusercontent.com/${USERNAME}/${repo.name}/${repo.default_branch}/`;
+    }
+
+    function resolveAssetUrl(base, path) {
+      if (!path || typeof path !== "string") return null;
+      try {
+        const url = new URL(path, base);
+        if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    function isImagePath(val) {
+      if (!val || typeof val !== "string") return false;
+      return /\.(png|jpe?g|webp|svg|ico|gif)(\?.*)?$/i.test(val) ||
+             val.startsWith("http://") ||
+             val.startsWith("https://") ||
+             val.includes("/");
+    }
+
+    function getMonogram(name) {
+      const parts = name.split(/[-_.\s]+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return name.slice(0, 2).toUpperCase();
+    }
+
+    function detectPlatformFromFile(filename) {
+      const n = (filename || "").toLowerCase();
+      if (n.endsWith(".apk") || n.endsWith(".aab")) return "🤖 Android";
+      if (n.endsWith(".exe") || n.endsWith(".msi")) return "🪟 Windows";
+      if (n.endsWith(".dmg") || n.endsWith(".pkg")) return "🍎 macOS";
+      if (n.endsWith(".appimage") || n.endsWith(".deb") || n.endsWith(".rpm")) return "🐧 Linux";
+      return null;
+    }
+
+    function buildIconCandidates(repo, customIconUrl) {
+      const pagesBase = getPagesBase(repo);
+      const rawBase = getRawBase(repo);
+      const bases = pagesBase ? [pagesBase, rawBase] : [rawBase];
+
+      const names = ["icona", "icon", "favicon", "logo"];
+      const exts = ["png", "ico", "jpg", "jpeg", "webp", "svg"];
+
+      const candidates = [];
+      if (customIconUrl) candidates.push(customIconUrl);
+
+      for (const base of bases) {
+        for (const name of names) {
+          for (const ext of exts) {
+            candidates.push(`${base}${name}.${ext}`);
+          }
+        }
+      }
+
+      return [...new Set(candidates)];
+    }
+
+    // --- 2. ARRICCHIMENTO AUTOMATICO DAI SINGOLI REPO ---
+    async function fetchRepoDetails(repo) {
+      const pagesBase = getPagesBase(repo);
+      const rawBase = getRawBase(repo);
+      const primaryBase = pagesBase || rawBase;
+
+      const meta = {
+        accent: null,
+        iconUrl: null,
+        iconEmoji: null,
+        bannerUrl: null,
+        description: null,
+        badges: [],
+        version: null,
+        platforms: []
+      };
+
+      const [infoRes, latestRes] = await Promise.allSettled([
+        fetch(`${primaryBase}info.json`).then(r => (r.ok ? r.json() : null)),
+        fetch(`${primaryBase}latest.json`).then(r => (r.ok ? r.json() : null))
+      ]);
+
+      const info = infoRes.status === "fulfilled" ? infoRes.value : null;
+      const latest = latestRes.status === "fulfilled" ? latestRes.value : null;
+
+      let customIconUrl = null;
+
+      if (info && typeof info === "object") {
+        if (typeof info.accent === "string" && /^#[0-9a-f]{3,8}$/i.test(info.accent.trim())) {
+          meta.accent = info.accent.trim();
+        }
+        if (typeof info.description === "string" && info.description.trim() && info.description !== "__DESCRIPTION__") {
+          meta.description = info.description.trim();
+        }
+        if (Array.isArray(info.badges)) {
+          meta.badges = info.badges.filter(b => typeof b === "string" && b.trim()).slice(0, 3);
+        }
+        if (info.banner) {
+          meta.bannerUrl = resolveAssetUrl(primaryBase, info.banner);
+        }
+        if (typeof info.icon === "string" && info.icon.trim()) {
+          if (isImagePath(info.icon.trim())) {
+            customIconUrl = resolveAssetUrl(primaryBase, info.icon.trim());
+          } else {
+            meta.iconEmoji = info.icon.trim();
+          }
+        }
+      }
+
+      if (latest && typeof latest === "object") {
+        if (typeof latest.tag === "string" && latest.tag.trim()) {
+          meta.version = latest.tag.trim();
+        }
+        const files = [latest.arm64?.file, latest.arm32?.file, latest.file].filter(Boolean);
+        meta.platforms = [...new Set(files.map(detectPlatformFromFile).filter(Boolean))];
+      }
+
+      // Ricerca automatica icone (icona/icon/favicon/logo .png/.ico/.jpg/.jpeg/.webp/.svg)
+      meta.iconUrl = await tryImages(buildIconCandidates(repo, customIconUrl));
+
+      repo._meta = meta;
+      return meta;
+    }
+
+    function applyMetaToCard(repo) {
+      const li = repo._cardEl;
+      const refs = repo._refs;
+      const meta = repo._meta;
+      if (!li || !refs || !meta) return;
+
+      if (meta.accent) {
+        li.style.setProperty("--card-accent", meta.accent);
+      }
+
+      // Banner opzionale
+      if (meta.bannerUrl && !refs.bannerShown) {
+        const img = new Image();
+        img.onload = () => {
+          const wrap = document.createElement("div");
+          wrap.className = "repo-banner";
+          img.alt = `Banner di ${repo.name}`;
+          wrap.appendChild(img);
+          refs.bodyWrap.prepend(wrap);
+          refs.bannerShown = true;
+        };
+        img.src = meta.bannerUrl;
+      }
+
+      // Icona trovata con tryImages; se assente resta la scritta (monogramma)
+      if (meta.iconUrl) {
+        const img = document.createElement("img");
+        img.src = meta.iconUrl;
+        img.alt = `Icona ${repo.name}`;
+        refs.iconBox.innerHTML = "";
+        refs.iconBox.classList.add("has-img");
+        refs.iconBox.appendChild(img);
+      } else if (meta.iconEmoji) {
+        refs.iconBox.classList.remove("has-img");
+        refs.iconBox.textContent = meta.iconEmoji;
+      }
+
+      // Versione da latest.json
+      if (meta.version && !refs.versionPill) {
+        const v = document.createElement("span");
+        v.className = "pill-mini";
+        v.textContent = `✨ ${meta.version}`;
+        refs.subline.prepend(v);
+        refs.versionPill = v;
+      }
+
+      // Piattaforme da latest.json
+      if (meta.platforms.length && !refs.platformsAdded) {
+        meta.platforms.forEach(p => {
+          const span = document.createElement("span");
+          span.className = "pill-mini muted";
+          span.textContent = p;
+          refs.subline.appendChild(span);
+        });
+        refs.platformsAdded = true;
+      }
+
+      // Descrizione da info.json
+      if (meta.description) {
+        refs.desc.textContent = meta.description;
+      }
+
+      // Badge da info.json
+      if (meta.badges.length && !refs.badgesAdded) {
+        refs.topicsBox.innerHTML = "";
+        meta.badges.forEach(b => {
+          const span = document.createElement("span");
+          span.className = "topic";
+          span.textContent = b;
+          refs.topicsBox.appendChild(span);
+        });
+        refs.topicsBox.style.display = "flex";
+        refs.badgesAdded = true;
+      }
+    }
+
+    function renderFilters() {
+      const box = document.getElementById("filters");
+      box.innerHTML = "";
+
+      const langs = ["Tutti", ...new Set(allRepos.map(r => r.language).filter(Boolean))];
+      langs.forEach(lang => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill" + (lang === activeLang ? " active" : "");
+        btn.textContent = lang;
+        btn.addEventListener("click", () => {
+          activeLang = lang;
+          renderFilters();
+          renderRepos();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function createRepoCard(repo) {
+      const pageUrl = getPageUrl(repo);
+
+      const li = document.createElement("li");
+      li.className = "repo-card";
+
+      const bodyWrap = document.createElement("div");
+      const top = document.createElement("div");
+      top.className = "repo-top";
+
+      const iconBox = document.createElement("div");
+      iconBox.className = "repo-icon";
+      iconBox.textContent = getMonogram(repo.name);
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "repo-title-wrap";
+
+      const title = document.createElement("a");
+      title.className = "repo-title";
+      title.href = pageUrl;
+      title.target = "_blank";
+      title.rel = "noopener";
+      title.textContent = repo.name;
+
+      const subline = document.createElement("div");
+      subline.className = "repo-subline";
+
+      if (repo.language) {
+        const lang = document.createElement("span");
+        lang.className = "pill-mini muted";
+        lang.textContent = repo.language;
+        subline.appendChild(lang);
+      }
+
+      titleWrap.append(title, subline);
+      top.append(iconBox, titleWrap);
+
+      const desc = document.createElement("p");
+      desc.className = "repo-desc";
+      desc.textContent = repo.description || "Nessuna descrizione disponibile per questo progetto.";
+
+      const topicsBox = document.createElement("div");
+      topicsBox.className = "repo-topics";
+      if (Array.isArray(repo.topics) && repo.topics.length > 0) {
+        repo.topics.slice(0, 4).forEach(t => {
+          const span = document.createElement("span");
+          span.className = "topic";
+          span.textContent = `#${t}`;
+          topicsBox.appendChild(span);
+        });
+      } else {
+        topicsBox.style.display = "none";
+      }
+
+      bodyWrap.append(top, desc, topicsBox);
+
+      const footWrap = document.createElement("div");
+
+      const meta = document.createElement("div");
+      meta.className = "repo-meta";
+
+      const updated = document.createElement("span");
+      updated.textContent = `Aggiornato: ${formatDate(repo.pushed_at || repo.updated_at)}`;
+
+      const stars = document.createElement("span");
+      stars.textContent = `★ ${repo.stargazers_count}`;
+
+      meta.append(updated, stars);
+
+      const actions = document.createElement("div");
+      actions.className = "repo-actions";
+
+      const openBtn = document.createElement("a");
+      openBtn.className = "btn";
+      openBtn.href = pageUrl;
+      openBtn.target = "_blank";
+      openBtn.rel = "noopener";
+      openBtn.textContent = "🚀 Apri Progetto";
+
+      const codeBtn = document.createElement("a");
+      codeBtn.className = "btn sec";
+      codeBtn.href = repo.html_url;
+      codeBtn.target = "_blank";
+      codeBtn.rel = "noopener";
+      codeBtn.textContent = "</> Codice";
+
+      actions.append(openBtn, codeBtn);
+      footWrap.append(meta, actions);
+
+      li.append(bodyWrap, footWrap);
+
+      repo._cardEl = li;
+      repo._refs = { bodyWrap, iconBox, subline, desc, topicsBox };
+
+      if (repo._meta) {
+        applyMetaToCard(repo);
+      }
+
+      return li;
+    }
+
+    function renderRepos() {
+      const list = document.getElementById("repos");
+      const state = document.getElementById("state");
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sort").value;
+
+      let filtered = allRepos.filter(repo => {
+        if (activeLang !== "Tutti" && repo.language !== activeLang) return false;
+        if (!query) return true;
+        const m = repo._meta || {};
+        const haystack = [
+          repo.name,
+          repo.description || "",
+          m.description || "",
+          ...(repo.topics || []),
+          ...(m.badges || []),
+          ...(m.platforms || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "stars") return b.stargazers_count - a.stargazers_count;
+        if (sortBy === "name") return a.name.localeCompare(b.name);
+        return new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at);
+      });
+
+      list.innerHTML = "";
+
+      if (filtered.length === 0) {
+        list.style.display = "none";
+        state.style.display = "block";
+        state.textContent = "Nessun progetto corrisponde ai filtri selezionati.";
+        return;
+      }
+
+      state.style.display = "none";
+      list.style.display = "grid";
+      filtered.forEach(repo => list.appendChild(createRepoCard(repo)));
+    }
+
+    document.getElementById("search").addEventListener("input", renderRepos);
+    document.getElementById("sort").addEventListener("change", renderRepos);
+
+    fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=100`)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then(repos => {
-        const list = document.getElementById('repos');
-        list.innerHTML = '';
-        repos
-          .filter(repo => repo.name !== 'ingalflab.github.io')
-          .forEach(repo => {
-            // Usa il link Website se impostato, altrimenti l'URL standard di GitHub Pages
-            const pageUrl = repo.homepage ? repo.homepage : `https://ingalflab.github.io/${repo.name}/`;
-            
-            const li = document.createElement('li');
-            li.className = 'repo-card';
-            li.innerHTML = `
-              <div class="repo-header">
-                <a class="repo-title" href="${pageUrl}" target="_blank">${repo.name}</a>
-                <a class="repo-code-link" href="${repo.html_url}" target="_blank">Codice GitHub</a>
-              </div>
-              <p class="repo-desc">${repo.description || 'Nessuna descrizione disponibile.'}</p>
-            `;
-            list.appendChild(li);
-          });
+        allRepos = repos.filter(r => !HIDDEN_REPOS.has(r.name) && !r.archived);
+        document.getElementById("count-badge").textContent = `📦 ${allRepos.length} Progetti attivi`;
+        renderFilters();
+        renderRepos();
+
+        allRepos.forEach(repo => {
+          fetchRepoDetails(repo).then(() => applyMetaToCard(repo));
+        });
       })
       .catch(() => {
-        document.getElementById('repos').innerText = 'Errore nel caricamento dei progetti.';
+        document.getElementById("count-badge").textContent = "⚠️ Offline / Limite API";
+        const state = document.getElementById("state");
+        state.style.display = "block";
+        state.textContent = "Impossibile caricare automaticamente i progetti da GitHub. Riprova tra qualche istante.";
       });
   </script>
 </body>
