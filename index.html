@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23fff' stroke='%236e56ff' stroke-width='8'/%3E%3Cg fill='none' stroke='%23ff2e55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 48L20 60l8 12M92 48l8 12-8 12'/%3E%3Cpath d='M37 79L47 41l10 38M40.5 66h13M66 41v38h17'/%3E%3C/g%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #0d1117;
+      --bg: #0a0a14;
       --card: rgba(22, 27, 34, 0.86);
       --accent: #38bdf8;
       --accent-dark: #0284c7;
@@ -18,7 +18,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -26,7 +26,27 @@
       align-items: center;
       padding: 28px 16px;
     }
-    .container { max-width: 980px; width: 100%; margin: auto 0; }
+
+    /* Sfondo Matrix fisso dietro ai contenuti */
+    #matrix-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: auto 0;
+    }
 
     .hero, .toolbar, .repo-card, .state-box {
       background: var(--card);
@@ -370,6 +390,9 @@
   </style>
 </head>
 <body>
+  <!-- Sfondo Matrix animato -->
+  <canvas id="matrix-bg" aria-hidden="true"></canvas>
+
   <div class="container">
     <header class="hero">
       <div class="hero-brand">
@@ -451,6 +474,84 @@
   </div>
 
   <script>
+    // --- 1. SFONDO MATRIX LENTO (VIOLA & AZZURRINO SU DARK) ---
+    (function setupMatrixBackground() {
+      const canvas = document.getElementById("matrix-bg");
+      const ctx = canvas.getContext("2d");
+
+      const bgColor = "#0a0a14";
+      const fadeColor = "rgba(10, 10, 20, 0.06)";
+      const colors = [
+        "#a855f7", // Viola acceso
+        "#c084fc", // Lavanda / viola chiaro
+        "#9333ea", // Viola intenso
+        "#38bdf8", // Azzurrino brillante
+        "#7dd3fc", // Azzurro ghiaccio
+        "#22d3ee"  // Ciano / azzurro neon
+      ];
+      const chars = "アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>{}[]/*-+";
+
+      const fontSize = 16;
+      const speedMs = 95; // Più alto = scorrimento più lento (95ms = flusso lento e rilassato)
+      let columns = 0;
+      let drops = [];
+      let lastTime = 0;
+      let lastWidth = 0;
+
+      function initMatrix(forceReset = false) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (!forceReset && w === lastWidth && canvas.height === h) return;
+
+        const widthChanged = w !== lastWidth;
+        lastWidth = w;
+        canvas.width = w;
+        canvas.height = h;
+
+        if (forceReset || widthChanged) {
+          columns = Math.floor(w / fontSize);
+          drops = [];
+          for (let i = 0; i < columns; i++) {
+            drops[i] = Math.floor(Math.random() * -40);
+          }
+        }
+
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function drawMatrix(timestamp) {
+        requestAnimationFrame(drawMatrix);
+
+        if (timestamp - lastTime < speedMs) return;
+        lastTime = timestamp;
+
+        ctx.fillStyle = fadeColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `bold ${fontSize}px monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+          if (drops[i] >= 0) {
+            const text = chars.charAt(Math.floor(Math.random() * chars.length));
+            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          }
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+
+          drops[i]++;
+        }
+      }
+
+      initMatrix(true);
+      window.addEventListener("resize", () => initMatrix(false));
+      requestAnimationFrame(drawMatrix);
+    })();
+
+    // --- 2. LOGICA CATALOGO ALFLAB ---
     const USERNAME = "ingalflab";
     const HIDDEN_REPOS = new Set([`${USERNAME}.github.io`]);
 
@@ -471,14 +572,6 @@
         next();
       });
     }
-
-    // --- 1. SFONDO AUTOMATICO ---
-    tryImages(["sfondo.png", "sfondo.jpg", "sfondo.webp"]).then(bgSrc => {
-      if (bgSrc) {
-        document.body.style.background =
-          `linear-gradient(rgba(13, 17, 23, 0.45), rgba(13, 17, 23, 0.72)), url('${bgSrc}') center / cover fixed no-repeat`;
-      }
-    });
 
     function formatDate(iso) {
       return new Date(iso).toLocaleDateString("it-IT", {
@@ -554,7 +647,7 @@
       return [...new Set(candidates)];
     }
 
-    // --- 2. ARRICCHIMENTO AUTOMATICO DAI SINGOLI REPO ---
+    // --- ARRICCHIMENTO AUTOMATICO DAI SINGOLI REPO ---
     async function fetchRepoDetails(repo) {
       const pagesBase = getPagesBase(repo);
       const rawBase = getRawBase(repo);
@@ -613,7 +706,6 @@
       }
 
       const [iconUrl, bannerUrl] = await Promise.all([
-        const [iconUrl, bannerUrl] = await Promise.all([
         tryImages(buildCandidates(
           repo,
           ["icona", "Icona", "icon", "Icon", "myicon", "MyIcon", "favicon", "logo"],
