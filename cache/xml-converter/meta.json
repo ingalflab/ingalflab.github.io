@@ -1,0 +1,23 @@
+{
+  "name": "xml-converter",
+  "html_url": "https://github.com/ingalflab/xml-converter",
+  "page_url": "https://ingalflab.github.io/xml-converter/",
+  "language": "HTML",
+  "stargazers_count": 0,
+  "updated_at": "2026-12-10T23:12:59Z",
+  "cache_dir": "cache/xml-converter",
+  "icon_file": "cache/xml-converter/icon.png",
+  "banner_file": "cache/xml-converter/banner.png",
+  "icon_emoji": null,
+  "accent": "#38bdf8",
+  "description": "Utility per convertire e gestire facilmente file TX in XML.",
+  "badges": [
+    "XML",
+    "Converter",
+    "Open Source"
+  ],
+  "version": "v1.0.6",
+  "platforms": [
+    "🪟 Windows"
+  ]
+}

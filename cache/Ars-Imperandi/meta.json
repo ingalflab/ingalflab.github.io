@@ -1,0 +1,23 @@
+{
+  "name": "Ars-Imperandi",
+  "html_url": "https://github.com/ingalflab/Ars-Imperandi",
+  "page_url": "https://ingalflab.github.io/Ars-Imperandi/",
+  "language": "HTML",
+  "stargazers_count": 0,
+  "updated_at": "2026-12-10T21:29:34Z",
+  "cache_dir": "cache/Ars-Imperandi",
+  "icon_file": "cache/Ars-Imperandi/icon.png",
+  "banner_file": "cache/Ars-Imperandi/banner.png",
+  "icon_emoji": null,
+  "accent": "#d4af37",
+  "description": "L'atmosfera dei grandi giochi da tavolo rivive in quest'app a turni ambientata nell'Antica Roma. Gestisci Ludi, negozia concessioni, schiera gladiatori nei Munera e salda i tuoi debiti prima della Decoctio.",
+  "badges": [
+    "Boardgame a Turni",
+    "Antica Roma",
+    "Android 7.0+"
+  ],
+  "version": "v1.0.0.162",
+  "platforms": [
+    "🤖 Android"
+  ]
+}

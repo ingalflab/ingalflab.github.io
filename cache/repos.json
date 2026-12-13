@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-13T13:54:13.061Z",
+  "username": "ingalflab",
+  "count": 3,
+  "repos": [
+    {
+      "name": "PizzaioloDash",
+      "html_url": "https://github.com/ingalflab/PizzaioloDash",
+      "page_url": "https://ingalflab.github.io/PizzaioloDash/",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-13T13:35:21Z",
+      "cache_dir": "cache/PizzaioloDash",
+      "icon_file": "cache/PizzaioloDash/icon.png",
+      "banner_file": "cache/PizzaioloDash/banner.png",
+      "icon_emoji": null,
+      "accent": "#38bdf8",
+      "description": "Corri sullo scooter lungo l'ampia strada a tre corsie con marciapiedi, raccogli gli ingredienti della pizza ed evita gli ostacoli con un ritmo fluido e bilanciato.",
+      "badges": [
+        "App Mobile",
+        "Android 7.0+"
+      ],
+      "version": "v1.0.0.14",
+      "platforms": [
+        "🤖 Android"
+      ]
+    },
+    {
+      "name": "Ars-Imperandi",
+      "html_url": "https://github.com/ingalflab/Ars-Imperandi",
+      "page_url": "https://ingalflab.github.io/Ars-Imperandi/",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-10T21:29:34Z",
+      "cache_dir": "cache/Ars-Imperandi",
+      "icon_file": "cache/Ars-Imperandi/icon.png",
+      "banner_file": "cache/Ars-Imperandi/banner.png",
+      "icon_emoji": null,
+      "accent": "#d4af37",
+      "description": "L'atmosfera dei grandi giochi da tavolo rivive in quest'app a turni ambientata nell'Antica Roma. Gestisci Ludi, negozia concessioni, schiera gladiatori nei Munera e salda i tuoi debiti prima della Decoctio.",
+      "badges": [
+        "Boardgame a Turni",
+        "Antica Roma",
+        "Android 7.0+"
+      ],
+      "version": "v1.0.0.162",
+      "platforms": [
+        "🤖 Android"
+      ]
+    },
+    {
+      "name": "xml-converter",
+      "html_url": "https://github.com/ingalflab/xml-converter",
+      "page_url": "https://ingalflab.github.io/xml-converter/",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-10T23:12:59Z",
+      "cache_dir": "cache/xml-converter",
+      "icon_file": "cache/xml-converter/icon.png",
+      "banner_file": "cache/xml-converter/banner.png",
+      "icon_emoji": null,
+      "accent": "#38bdf8",
+      "description": "Utility per convertire e gestire facilmente file TX in XML.",
+      "badges": [
+        "XML",
+        "Converter",
+        "Open Source"
+      ],
+      "version": "v1.0.6",
+      "platforms": [
+        "🪟 Windows"
+      ]
+    }
+  ]
+}
