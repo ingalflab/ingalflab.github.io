@@ -1,0 +1,41 @@
+name: Aggiorna Cache Progetti
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # Ogni giorno alle 04:00 UTC
+  workflow_dispatch: {} # Permette l'avvio manuale da GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  build-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Genera cache dei repository in cache/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: "ingalflab"
+        run: node .github/scripts/build-cache.mjs
+
+      - name: Commit e push della cartella cache/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cache/
+          if git diff --staged --quiet; then
+            echo "Nessuna modifica nella cache."
+          else
+            git commit -m "chore: aggiorna cache progetti [skip ci]"
+            git push
+          fi
