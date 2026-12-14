@@ -4,18 +4,18 @@
   "page_url": "https://ingalflab.github.io/PizzaioloDash/",
   "language": "HTML",
   "stargazers_count": 0,
-  "updated_at": "2026-12-13T13:35:21Z",
+  "updated_at": "2026-12-14T17:34:34Z",
   "cache_dir": "cache/PizzaioloDash",
   "icon_file": "cache/PizzaioloDash/icon.png",
   "banner_file": "cache/PizzaioloDash/banner.png",
   "icon_emoji": null,
   "accent": "#38bdf8",
-  "description": "Corri sullo scooter lungo l'ampia strada a tre corsie con marciapiedi, raccogli gli ingredienti della pizza ed evita gli ostacoli con un ritmo fluido e bilanciato.",
+  "description": "Corri sullo scooter lungo la strada a tre corsie con guida fluida e inclinazione dinamica, raccogli le illustrazioni di pomodoro, mozzarella e basilico ed evita buche ad alta visibilità, gatti e ananas tra effetti particellari, feedback d'impatto e audio arcade.",
   "badges": [
     "App Mobile",
     "Android 7.0+"
   ],
-  "version": "v1.0.0.14",
+  "version": "v1.0.0.18",
   "platforms": [
     "🤖 Android"
   ]
