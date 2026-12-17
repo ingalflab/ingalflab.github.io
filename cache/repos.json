@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:12:15.742Z",
+  "generated_at": "2026-12-17T10:51:57.486Z",
   "username": "ingalflab",
   "count": 3,
   "repos": [
@@ -9,7 +9,7 @@
       "page_url": "https://ingalflab.github.io/PizzaioloDash/",
       "language": "HTML",
       "stargazers_count": 0,
-      "updated_at": "2026-12-16T15:07:13Z",
+      "updated_at": "2026-12-16T22:28:01Z",
       "cache_dir": "cache/PizzaioloDash",
       "icon_file": "cache/PizzaioloDash/icon.png",
       "banner_file": "cache/PizzaioloDash/banner.png",
@@ -20,7 +20,7 @@
         "App Mobile",
         "Android 7.0+"
       ],
-      "version": "v1.0.0.18",
+      "version": "v1.0.0.5",
       "platforms": [
         "🤖 Android"
       ]
@@ -31,7 +31,7 @@
       "page_url": "https://ingalflab.github.io/Ars-Imperandi/",
       "language": "HTML",
       "stargazers_count": 0,
-      "updated_at": "2026-12-10T21:29:34Z",
+      "updated_at": "2026-12-16T22:45:04Z",
       "cache_dir": "cache/Ars-Imperandi",
       "icon_file": "cache/Ars-Imperandi/icon.png",
       "banner_file": "cache/Ars-Imperandi/banner.png",

@@ -4,7 +4,7 @@
   "page_url": "https://ingalflab.github.io/PizzaioloDash/",
   "language": "HTML",
   "stargazers_count": 0,
-  "updated_at": "2026-12-16T15:07:13Z",
+  "updated_at": "2026-12-16T22:28:01Z",
   "cache_dir": "cache/PizzaioloDash",
   "icon_file": "cache/PizzaioloDash/icon.png",
   "banner_file": "cache/PizzaioloDash/banner.png",
@@ -15,7 +15,7 @@
     "App Mobile",
     "Android 7.0+"
   ],
-  "version": "v1.0.0.18",
+  "version": "v1.0.0.5",
   "platforms": [
     "🤖 Android"
   ]
