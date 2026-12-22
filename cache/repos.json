@@ -1,15 +1,35 @@
 {
-  "generated_at": "2026-12-21T11:38:00.900Z",
+  "generated_at": "2026-12-22T11:12:00.838Z",
   "username": "ingalflab",
-  "count": 3,
+  "count": 4,
   "repos": [
+    {
+      "name": "AssistenteVocaleCiccio",
+      "html_url": "https://github.com/ingalflab/AssistenteVocaleCiccio",
+      "page_url": "https://ingalflab.github.io/AssistenteVocaleCiccio/",
+      "language": null,
+      "stargazers_count": 0,
+      "updated_at": "2026-12-21T21:32:58Z",
+      "cache_dir": "cache/AssistenteVocaleCiccio",
+      "icon_file": null,
+      "banner_file": null,
+      "icon_emoji": null,
+      "accent": "#38bdf8",
+      "description": "Descrizione di Purpettella e delle sue funzionalità principali.",
+      "badges": [
+        "App Mobile",
+        "Android 7.0+"
+      ],
+      "version": null,
+      "platforms": []
+    },
     {
       "name": "PizzaioloDash",
       "html_url": "https://github.com/ingalflab/PizzaioloDash",
       "page_url": "https://ingalflab.github.io/PizzaioloDash/",
       "language": "HTML",
       "stargazers_count": 0,
-      "updated_at": "2026-12-19T23:36:49Z",
+      "updated_at": "2026-12-21T21:40:22Z",
       "cache_dir": "cache/PizzaioloDash",
       "icon_file": "cache/PizzaioloDash/icon.png",
       "banner_file": "cache/PizzaioloDash/banner.png",
