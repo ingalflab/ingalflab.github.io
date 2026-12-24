@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:17:19.007Z",
+  "generated_at": "2026-12-24T11:15:45.194Z",
   "username": "ingalflab",
   "count": 5,
   "repos": [
@@ -9,7 +9,7 @@
       "page_url": "https://ingalflab.github.io/KimonoRush/",
       "language": "HTML",
       "stargazers_count": 0,
-      "updated_at": "2026-12-23T10:54:47Z",
+      "updated_at": "2026-12-23T13:14:20Z",
       "cache_dir": "cache/KimonoRush",
       "icon_file": null,
       "banner_file": null,
@@ -21,8 +21,10 @@
         "Android 7.0+",
         "Arti Marziali"
       ],
-      "version": null,
-      "platforms": []
+      "version": "v1.0.0.8",
+      "platforms": [
+        "🤖 Android"
+      ]
     },
     {
       "name": "AssistenteVocaleCiccio",
