@@ -4,10 +4,10 @@
   "page_url": "https://ingalflab.github.io/KimonoRush/",
   "language": "HTML",
   "stargazers_count": 0,
-  "updated_at": "2026-12-26T22:02:15Z",
+  "updated_at": "2026-12-28T12:38:12Z",
   "cache_dir": "cache/KimonoRush",
-  "icon_file": null,
-  "banner_file": null,
+  "icon_file": "cache/KimonoRush/icon.png",
+  "banner_file": "cache/KimonoRush/banner.png",
   "icon_emoji": null,
   "accent": "#ef4444",
   "description": "Gioco arcade di arti marziali per Android con vista frontale 2.5D: nei panni di un lottatore in kimono bianco affronta ondate di avversari in kimono nero lungo un pavimento in legno in movimento dentro una pagoda cinese.",
@@ -16,7 +16,7 @@
     "Android 7.0+",
     "Arti Marziali"
   ],
-  "version": "v1.0.0.9",
+  "version": "v1.0.0.10",
   "platforms": [
     "🤖 Android"
   ]
