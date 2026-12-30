@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:54:02.372Z",
+  "generated_at": "2026-12-30T11:39:59.473Z",
   "username": "ingalflab",
   "count": 5,
   "repos": [
@@ -29,7 +29,7 @@
       "page_url": "https://ingalflab.github.io/KimonoRush/",
       "language": "HTML",
       "stargazers_count": 0,
-      "updated_at": "2026-12-28T12:38:12Z",
+      "updated_at": "2026-12-28T19:52:53Z",
       "cache_dir": "cache/KimonoRush",
       "icon_file": "cache/KimonoRush/icon.png",
       "banner_file": "cache/KimonoRush/banner.png",
@@ -41,7 +41,7 @@
         "Android 7.0+",
         "Arti Marziali"
       ],
-      "version": "v1.0.0.10",
+      "version": "v1.0.0.16",
       "platforms": [
         "🤖 Android"
       ]
