@@ -4,7 +4,7 @@
   "page_url": "https://ingalflab.github.io/KimonoRush/",
   "language": "HTML",
   "stargazers_count": 0,
-  "updated_at": "2026-12-28T19:52:53Z",
+  "updated_at": "2027-01-01T00:00:29Z",
   "cache_dir": "cache/KimonoRush",
   "icon_file": "cache/KimonoRush/icon.png",
   "banner_file": "cache/KimonoRush/banner.png",
@@ -16,7 +16,7 @@
     "Android 7.0+",
     "Arti Marziali"
   ],
-  "version": "v1.0.0.16",
+  "version": "v1.0.0.19",
   "platforms": [
     "🤖 Android"
   ]
